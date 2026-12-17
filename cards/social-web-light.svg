@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="46" viewBox="0 0 200 46" role="img" aria-labelledby="t d">
+<title id="t">Portfolio</title><desc id="d">Portfolio: https://ayushi-dev.vercel.app/</desc>
+<defs>
+<linearGradient id="ga" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9542e"/><stop offset="1" stop-color="#e09a00"/></linearGradient>
+<clipPath id="card"><rect width="200" height="46" rx="16"/></clipPath>
+<linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fdf1ee"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+</defs>
+<style>
+text{font-family:'Inter','Segoe UI Variable','Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;fill:#0b0b0e}
+.m{font-family:ui-monospace,'SF Mono','JetBrains Mono','Cascadia Code',Menlo,Consolas,monospace}
+.lbl{font-family:ui-monospace,'SF Mono','JetBrains Mono','Cascadia Code',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.14em;fill:#55555f;font-weight:600}
+.mut{fill:#55555f}
+.fade{animation:fade .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+@keyframes rise{from{transform:scaleY(0)}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<g clip-path="url(#card)">
+<rect width="200" height="46" fill="#ffffff"/>
+<rect width="200" height="46" fill="url(#sg)"/><g transform="translate(16 12) scale(.92)"><circle cx="12" cy="12" r="9" fill="none" stroke="#e9542e" stroke-width="1.8"/><path d="M3 12h18M12 3c2.6 2.8 3.8 5.8 3.8 9s-1.2 6.2-3.8 9c-2.6-2.8-3.8-5.8-3.8-9S9.4 5.8 12 3z" fill="none" stroke="#e9542e" stroke-width="1.8"/></g>
+<text x="48" y="28" font-size="13.5" font-weight="600">Portfolio</text><path d="M170 27l7-7M171 20h6v6" fill="none" stroke="#55555f" stroke-width="1.6" stroke-linecap="round"/>
+</g>
+<rect x=".5" y=".5" width="199" height="45" rx="15.5" fill="none" stroke="#e6e6ea"/>
+</svg>

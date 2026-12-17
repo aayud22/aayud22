@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="184" viewBox="0 0 412 184" role="img" aria-labelledby="t d">
+<title id="t">Mehfil Café POS</title><desc id="d">Full-stack café POS with five roles. Waiter orders hit the kitchen display instantly over Supabase Realtime, and RLS locks down the finance data.</desc>
+<defs>
+<linearGradient id="ga" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff7a59"/><stop offset="1" stop-color="#ffc24b"/></linearGradient>
+<clipPath id="card"><rect width="412" height="184" rx="16"/></clipPath>
+
+</defs>
+<style>
+text{font-family:'Inter','Segoe UI Variable','Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;fill:#f4f4f5}
+.m{font-family:ui-monospace,'SF Mono','JetBrains Mono','Cascadia Code',Menlo,Consolas,monospace}
+.lbl{font-family:ui-monospace,'SF Mono','JetBrains Mono','Cascadia Code',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.14em;fill:#a1a1aa;font-weight:600}
+.mut{fill:#a1a1aa}
+.fade{animation:fade .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+@keyframes rise{from{transform:scaleY(0)}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 1.8s cubic-bezier(0,0,.2,1) infinite}@keyframes ping{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(2.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<g clip-path="url(#card)">
+<rect width="412" height="184" fill="#0f0f12"/>
+<rect x="22" y="22" width="38" height="38" rx="10" fill="url(#ga)"/><text x="41" y="47" text-anchor="middle" font-size="14" font-weight="800" fill="#0f0f12">MC</text><text x="72" y="38" font-size="16" font-weight="700">Mehfil Café POS</text><text class="m mut" x="72" y="56" font-size="10.5">aayud22/mehfil-cafe-pos-AD</text><g><rect x="336" y="25" width="54" height="22" rx="11" fill="#16281f" stroke="#27623e"/><circle cx="348" cy="36" r="3.2" fill="#4ade80"/><circle class="ping" cx="348" cy="36" r="3.2" fill="none" stroke="#4ade80" stroke-width="1.6"/><text x="356" y="40" font-size="11" font-weight="600" fill="#4ade80">Live</text></g><text class="mut" x="23" y="88" font-size="12.5">Full-stack café POS with five roles. Waiter orders hit the</text><text class="mut" x="23" y="107" font-size="12.5">kitchen display instantly over Supabase Realtime, and RLS</text><text class="mut" x="23" y="126" font-size="12.5">locks down the finance data.</text><rect x="22" y="144" width="60.1" height="20" rx="6" fill="#17171c" stroke="#26262e"/><text class="m mut" x="30" y="157.5" font-size="10.5">Next.js</text><rect x="88.1" y="144" width="66.4" height="20" rx="6" fill="#17171c" stroke="#26262e"/><text class="m mut" x="96.1" y="157.5" font-size="10.5">Supabase</text><rect x="160.5" y="144" width="41.2" height="20" rx="6" fill="#17171c" stroke="#26262e"/><text class="m mut" x="168.5" y="157.5" font-size="10.5">RBAC</text><text x="390" y="158" text-anchor="end" font-size="11" class="mut">★ 0</text><g transform="translate(293.7 158)"><circle cx="0" cy="-3.5" r="4.5" fill="#3178c6"/><text x="9" y="0" font-size="11" class="mut">TypeScript</text></g>
+</g>
+<rect x=".5" y=".5" width="411" height="183" rx="15.5" fill="none" stroke="#26262e"/>
+</svg>
