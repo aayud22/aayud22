@@ -1,0 +1,37 @@
+<!-- Cards in /cards are rebuilt daily by .github/workflows/profile-cards.yml from profile.config.json -->
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="cards/hero-dark.svg">
+  <img alt="Ayushi Diyora, Frontend Developer working with React and Next.js. Open to remote and freelance work." src="cards/hero-light.svg" width="100%">
+</picture>
+
+<p align="center">
+  <a href="https://ayushi-dev.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/social-web-dark.svg"><img alt="Portfolio" src="cards/social-web-light.svg" height="46"></picture></a>
+  <a href="https://www.linkedin.com/in/ayushie-diyoraa"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/social-linkedin-dark.svg"><img alt="LinkedIn" src="cards/social-linkedin-light.svg" height="46"></picture></a>
+  <a href="mailto:aayushid81@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/social-mail-dark.svg"><img alt="Email me" src="cards/social-mail-light.svg" height="46"></picture></a>
+  <a href="https://calendly.com/aayushid81/30min"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/social-calendar-dark.svg"><img alt="Book a call" src="cards/social-calendar-light.svg" height="46"></picture></a>
+</p>
+
+I've been shipping production frontends at **CodeAlchemy** since 2022: dashboards and web apps in React, Next.js, TypeScript and Tailwind. I cut render and load times by **40%** there, mentor junior devs, and lately build **AI-powered tools** with Gemini, LangChain and FastAPI.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="cards/stats-dark.svg">
+  <img alt="GitHub activity over the last 12 months: contributions, streaks, commits and weekly chart" src="cards/stats-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="cards/skyline-dark.svg">
+  <img alt="Commit skyline: the last year of contributions as an isometric city" src="cards/skyline-light.svg" width="100%">
+</picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="cards/languages-dark.svg"><img alt="Most used languages" src="cards/languages-light.svg" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="cards/stack-dark.svg"><img alt="Tech stack: React, Next.js, TypeScript, JavaScript, Tailwind CSS, Redux, TanStack Query, Framer Motion, Node.js, Express, Python, FastAPI, Supabase, MongoDB, Firebase, LangChain" src="cards/stack-light.svg" width="49%"></picture>
+
+### Featured work
+
+<a href="https://github.com/aayud22/scrape-smart-ai-chatbot-frontend"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/project-1-dark.svg"><img alt="ScrapeSmart AI" src="cards/project-1-light.svg" width="49%"></picture></a>
+<a href="https://github.com/aayud22/mehfil-cafe-pos-AD"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/project-2-dark.svg"><img alt="Mehfil Café POS" src="cards/project-2-light.svg" width="49%"></picture></a>
+<a href="https://github.com/aayud22/lumina-metrics-AD"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/project-3-dark.svg"><img alt="Lumina Metrics" src="cards/project-3-light.svg" width="49%"></picture></a>
+<a href="https://github.com/aayud22/handy-gesture-py"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/project-4-dark.svg"><img alt="Handy Gesture" src="cards/project-4-light.svg" width="49%"></picture></a>
+
+<sub>Live demos: <a href="https://scrape-smart-ai.vercel.app/">ScrapeSmart AI</a> · <a href="https://mehfil-cafe-pos.vercel.app">Mehfil POS</a> · <a href="https://lumina-metrics-ad.vercel.app/">Lumina Metrics</a> · Client work: <a href="https://tgimmigration.com">TG Immigration</a> · <a href="https://prod-grow-chief-nine.vercel.app/">Growchief</a></sub>

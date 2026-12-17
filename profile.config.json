@@ -1,0 +1,74 @@
+{
+  "login": "aayud22",
+  "theme": "ember",
+
+  "hero": {
+    "name": "Ayushi Diyora",
+    "role": "Frontend Developer · React & Next.js",
+    "tagline": "I build fast, scalable, user-focused web apps, and lately AI-powered tools on top of them.",
+    "status": "Open to remote & freelance · Surat, IN",
+    "chips": ["react", "nextdotjs", "typescript", "tailwindcss", "python"],
+    "code": {
+      "file": "ayushi.ts",
+      "lines": [
+        "const ayushi = {",
+        "  role: \"Frontend Developer\",",
+        "  stack: [\"React\", \"Next.js\", \"TS\"],",
+        "  building: \"AI tools, dashboards\",",
+        "  focus: \"fast, accessible UI\",",
+        "  openTo: [\"remote\", \"freelance\"],",
+        "};",
+        "export default ayushi;"
+      ]
+    }
+  },
+
+  "stack": [
+    "react", "nextdotjs", "typescript", "javascript",
+    "tailwindcss", "redux", "reactquery", "framer:Framer Motion",
+    "nodedotjs", "express", "python", "fastapi",
+    "supabase", "mongodb", "firebase", "langchain"
+  ],
+
+  "languages": {
+    "max": 6,
+    "exclude": ["Jupyter Notebook", "Dockerfile", "Shell"]
+  },
+
+  "projects": [
+    {
+      "repo": "scrape-smart-ai-chatbot-frontend",
+      "title": "ScrapeSmart AI",
+      "blurb": "Ask any website a question in plain language. Gemini-powered answers in 1.8–3.2 s across 150+ tested sites, with no brittle selectors.",
+      "tags": ["Next.js", "FastAPI", "LangChain"],
+      "live": "https://scrape-smart-ai.vercel.app/"
+    },
+    {
+      "repo": "mehfil-cafe-pos-AD",
+      "title": "Mehfil Café POS",
+      "blurb": "Full-stack café POS with five roles. Waiter orders hit the kitchen display instantly over Supabase Realtime, and RLS locks down the finance data.",
+      "tags": ["Next.js", "Supabase", "RBAC"],
+      "live": "https://mehfil-cafe-pos.vercel.app"
+    },
+    {
+      "repo": "lumina-metrics-AD",
+      "title": "Lumina Metrics",
+      "blurb": "A SaaS analytics dashboard that pulls scattered KPIs and activity insights into one responsive view.",
+      "tags": ["Next.js", "TypeScript", "Recharts"],
+      "live": "https://lumina-metrics-ad.vercel.app/"
+    },
+    {
+      "repo": "handy-gesture-py",
+      "title": "Handy Gesture",
+      "blurb": "Control your computer with hand gestures, using real-time hand tracking with OpenCV and MediaPipe.",
+      "tags": ["Python", "OpenCV", "MediaPipe"]
+    }
+  ],
+
+  "socials": [
+    { "kind": "web", "label": "Portfolio", "url": "https://ayushi-dev.vercel.app/" },
+    { "kind": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/ayushie-diyoraa" },
+    { "kind": "mail", "label": "Email me", "url": "mailto:aayushid81@gmail.com" },
+    { "kind": "calendar", "label": "Book a call", "url": "https://calendly.com/aayushid81/30min" }
+  ]
+}

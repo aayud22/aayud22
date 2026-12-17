@@ -1,0 +1,50 @@
+name: Profile cards
+
+# Rebuilds the SVG cards in /cards every day, and whenever the config or generator changes.
+on:
+  schedule:
+    - cron: "41 2 * * *" # daily, 02:41 UTC (08:11 IST)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - profile.config.json
+      - scripts/**
+      - .github/workflows/profile-cards.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: true
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Render cards
+        run: node scripts/generate.mjs
+        env:
+          # Optional: add a PROFILE_TOKEN secret (fine-grained, read-only) to count private repos in the languages card.
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || github.token }}
+          PROFILE_LOGIN: ${{ github.repository_owner }}
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cards
+          if git diff --cached --quiet; then
+            echo "Cards unchanged."
+          else
+            git commit -m "chore: refresh profile cards"
+            git push
+          fi
