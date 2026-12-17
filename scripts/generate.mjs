@@ -2,7 +2,8 @@
 // Profile card generator: renders animated SVG cards for a GitHub profile README.
 // No dependencies. Run:  node scripts/generate.mjs          (needs GITHUB_TOKEN)
 //                        node scripts/generate.mjs --demo   (sample data, no token)
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import ICONS from "./icons.mjs";
@@ -521,4 +522,9 @@ for (const mode of ["dark", "light"]) {
   });
   CONFIG.socials.forEach((s) => save(`social-${s.kind}-${mode}.svg`, socialCard(t, s)));
 }
+// Cache-bust: stamp README image links with a hash of the cards, so GitHub shows new versions right away.
+const hash = createHash("sha1").update(readdirSync(OUT).sort().map((f) => readFileSync(join(OUT, f), "utf8")).join("")).digest("hex").slice(0, 8);
+const readmePath = join(ROOT, "README.md");
+const readme = readFileSync(readmePath, "utf8"), stamped = readme.replace(/(cards\/[\w-]+\.svg)(\?v=\w+)?/g, `$1?v=${hash}`);
+if (stamped !== readme) writeFileSync(readmePath, stamped);
 console.log(`${DEMO ? "[demo] " : ""}Wrote ${n} cards to cards/ · ${data.total} contributions, ${data.languages.length} languages`);
