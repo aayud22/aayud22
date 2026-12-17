@@ -67,7 +67,7 @@
 
   "socials": [
     { "kind": "web", "label": "Portfolio", "url": "https://ayushi-dev.vercel.app/" },
-    { "kind": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/ayushie-diyoraa" },
+    { "kind": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/ayushie-diyora" },
     { "kind": "mail", "label": "Email me", "url": "mailto:aayushid81@gmail.com" },
     { "kind": "calendar", "label": "Book a call", "url": "https://calendly.com/aayushid81/30min" }
   ]

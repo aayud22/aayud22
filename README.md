@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://ayushi-dev.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/social-web-dark.svg"><img alt="Portfolio" src="cards/social-web-light.svg" height="46"></picture></a>
-  <a href="https://www.linkedin.com/in/ayushie-diyoraa"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/social-linkedin-dark.svg"><img alt="LinkedIn" src="cards/social-linkedin-light.svg" height="46"></picture></a>
+  <a href="https://www.linkedin.com/in/ayushie-diyora"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/social-linkedin-dark.svg"><img alt="LinkedIn" src="cards/social-linkedin-light.svg" height="46"></picture></a>
   <a href="mailto:aayushid81@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/social-mail-dark.svg"><img alt="Email me" src="cards/social-mail-light.svg" height="46"></picture></a>
   <a href="https://calendly.com/aayushid81/30min"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/social-calendar-dark.svg"><img alt="Book a call" src="cards/social-calendar-light.svg" height="46"></picture></a>
 </p>
