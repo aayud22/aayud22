@@ -214,7 +214,7 @@ function statsCard(t, d) {
   const W = 840, H = 236;
   let body = `<text class="lbl" x="30" y="40">ACTIVITY · LAST 12 MONTHS</text>`;
   body += `<text class="fade" x="28" y="92" font-size="44" font-weight="800" letter-spacing="-1.5" fill="url(#ga)">${fmt(d.total)}</text>`;
-  body += `<text class="fade mut" x="${r1(36 + textWidth(fmt(d.total), 44) * 0.98)}" y="91" font-size="13">contributions</text>`;
+  body += `<text class="fade mut" x="${r1(36 + textWidth(fmt(d.total), 44) * 1.12)}" y="91" font-size="13">contributions</text>`;
   const tiles = [
     ["CURRENT STREAK", d.currentStreak, d.currentStreak === 1 ? "day" : "days"],
     ["LONGEST STREAK", d.longestStreak, "days"],
