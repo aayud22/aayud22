@@ -1,13 +1,13 @@
 {
   "login": "aayud22",
-  "theme": "ember",
+  "theme": "tokyonight",
 
   "hero": {
     "name": "Ayushi Diyora",
     "role": "Frontend Developer · React & Next.js",
     "tagline": "I build fast, scalable, user-focused web apps, and lately AI-powered tools on top of them.",
     "status": "Open to remote & freelance · Surat, IN",
-    "chips": ["react", "nextdotjs", "typescript", "tailwindcss", "python"],
+    "chips": ["react", "nextdotjs", "typescript", "tailwindcss"],
     "code": {
       "file": "ayushi.ts",
       "lines": [
@@ -26,8 +26,8 @@
   "stack": [
     "react", "nextdotjs", "typescript", "javascript",
     "tailwindcss", "redux", "reactquery", "framer:Framer Motion",
-    "nodedotjs", "express", "python", "fastapi",
-    "supabase", "mongodb", "firebase", "langchain"
+    "nodedotjs", "express", "fastapi",
+    "supabase", "mongodb", "firebase"
   ],
 
   "languages": {

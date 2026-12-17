@@ -27,9 +27,14 @@ const THEMES = {
     dark: { panel: "#0b1116", panel2: "#111a21", border: "#1f2c36", text: "#ecf4f8", muted: "#93a7b4", faint: "#4b5d69", a: "#38bdf8", b: "#34d399", ok: "#4ade80" },
     light: { panel: "#ffffff", panel2: "#f3f8fa", border: "#dde8ee", text: "#0b1720", muted: "#4d6270", faint: "#9fb2be", a: "#0284c7", b: "#059669", ok: "#16a34a" },
   },
+  tokyonight: {
+    dark: { panel: "#1a1b26", panel2: "#212433", border: "#2f3449", text: "#c0caf5", muted: "#9aa5ce", faint: "#565f89", a: "#7aa2f7", b: "#bb9af7", ok: "#9ece6a" },
+    light: { panel: "#e9eaef", panel2: "#e1e2e7", border: "#c8cbdb", text: "#283a73", muted: "#5a6491", faint: "#9aa1c4", a: "#2e7de9", b: "#9854f1", ok: "#587539" },
+    editor: { bg: "#16161e", bar: "#1f2030", border: "#2a2e42", text: "#c0caf5", faint: "#3b4261", punct: "#89ddff", str: "#9ece6a", key: "#7aa2f7", kw: "#bb9af7" },
+  },
 };
-// The code editor in the hero stays dark in both modes.
-const EDITOR = { bg: "#0b0b0e", bar: "#141418", border: "#24242b", text: "#e4e4e7", faint: "#4a4a55", punct: "#8b8b96", str: "#ffd27a", key: "#9cc4ff", kw: "#ff8f6b" };
+// The code editor in the hero stays dark in both modes. A theme can set its own.
+let EDITOR = { bg: "#0b0b0e", bar: "#141418", border: "#24242b", text: "#e4e4e7", faint: "#4a4a55", punct: "#8b8b96", str: "#ffd27a", key: "#9cc4ff", kw: "#ff8f6b" };
 
 /* ───────────────────────── helpers ───────────────────────── */
 
@@ -144,7 +149,7 @@ function heroCard(t, data) {
   let cx = 40;
   cfg.chips.map(stackEntry).forEach(({ slug, label }, i) => {
     const w = textWidth(label, 12) + 42;
-    if (cx + w > 440) return;
+    if (cx + w > 468) return;
     body += `<g class="fade" style="animation-delay:${0.45 + i * 0.06}s"><rect x="${r1(cx)}" y="240" width="${r1(w)}" height="30" rx="15" fill="${t.panel2}" stroke="${t.border}"/>${icon(slug, cx + 11, 248, 14, t)}<text x="${r1(cx + 31)}" y="259.5" font-size="12" font-weight="500">${esc(label)}</text></g>`;
     cx += w + 8;
   });
@@ -155,16 +160,26 @@ function heroCard(t, data) {
 <path d="M${ex} ${ey + 12}a12 12 0 0 1 12-12h${ew - 24}a12 12 0 0 1 12 12v18h-${ew}z" fill="${EDITOR.bar}"/>
 <circle cx="${ex + 16}" cy="${ey + 15}" r="4.5" fill="#ff5f57"/><circle cx="${ex + 31}" cy="${ey + 15}" r="4.5" fill="#febc2e"/><circle cx="${ex + 46}" cy="${ey + 15}" r="4.5" fill="#28c840"/>
 <text x="${ex + ew / 2}" y="${ey + 19}" text-anchor="middle" font-size="11" class="m" style="fill:${EDITOR.punct}">${esc(cfg.code.file)}</text>`;
-  let delay = 0.7, lastX = 0, lastY = 0;
-  cfg.code.lines.forEach((line, i) => {
+  // The snippet types itself out, holds, erases and types again on a loop.
+  const lines = cfg.code.lines, spans = [];
+  let tcur = 0.7;
+  lines.forEach((line) => { const dur = Math.max(0.15, line.length * 0.035); spans.push([tcur, tcur + dur]); tcur += dur + 0.12; });
+  const typedAt = tcur, CYCLE = typedAt + 7, eraseAt = CYCLE - 0.8, pct = (s) => r1((s / CYCLE) * 1000) / 10;
+  let typeKf = "", lastX = 0, lastY = 0;
+  lines.forEach((line, i) => {
     const y = ey + 54 + i * lh, x = ex + 40;
     ed += `<text x="${ex + 26}" y="${y}" text-anchor="end" font-size="${fs}" class="m" style="fill:${EDITOR.faint}">${i + 1}</text>`;
     ed += `<text x="${x}" y="${y}" font-size="${fs}" class="m" xml:space="preserve">${highlight(line)}</text>`;
-    const lw = line.length * cw + 2, dur = Math.max(0.15, line.length * 0.016);
-    if (line.trim()) ed += `<rect class="type" x="${r1(x - 1)}" y="${r1(y - fs)}" width="${r1(lw)}" height="${r1(fs + 5)}" fill="${EDITOR.bg}" style="--w:${r1(lw)}px;animation-duration:${r1(dur * 100) / 100}s;animation-delay:${r1(delay * 100) / 100}s;animation-timing-function:steps(${line.length})"/>`;
-    delay += dur + 0.04; lastX = x + line.length * cw + 3; lastY = y;
+    const lw = r1(line.length * cw + 2), n = line.length;
+    if (line.trim()) {
+      const [s, e] = spans[i];
+      typeKf += `@keyframes ty${i}{0%,${pct(s)}%{transform:translateX(0);animation-timing-function:steps(${n})}${pct(e)}%,${pct(eraseAt)}%{transform:translateX(${lw}px)}${pct(eraseAt)}%{animation-timing-function:steps(${Math.min(n, 8)})}100%{transform:translateX(0)}}\n`;
+      ed += `<rect x="${r1(x - 1)}" y="${r1(y - fs)}" width="${lw}" height="${r1(fs + 5)}" fill="${EDITOR.bg}" style="transform:translateX(${lw}px);animation:ty${i} ${r1(CYCLE)}s linear infinite"/>`;
+    }
+    lastX = x + n * cw + 3; lastY = y;
   });
-  ed += `<rect class="caret" x="${r1(lastX)}" y="${r1(lastY - fs + 1)}" width="7" height="${fs + 3}" fill="${t.a}" style="animation-delay:${r1(delay * 100) / 100}s"/>`;
+  ed += `<g style="animation:caretShow ${r1(CYCLE)}s linear infinite"><rect class="caret" x="${r1(lastX)}" y="${r1(lastY - fs + 1)}" width="7" height="${fs + 3}" fill="${t.a}"/></g>`;
+  typeKf += `@keyframes caretShow{0%,${pct(typedAt - 0.1)}%{opacity:0}${pct(typedAt)}%,${pct(eraseAt)}%{opacity:1}${pct(eraseAt + 0.05)}%,100%{opacity:0}}`;
   body += `<g clip-path="url(#ed)" class="fade" style="animation-delay:.2s">${ed}</g>`;
 
   const defs = `<radialGradient id="glowA"><stop offset="0" stop-color="${t.a}" stop-opacity=".20"/><stop offset="1" stop-color="${t.a}" stop-opacity="0"/></radialGradient>
@@ -173,8 +188,7 @@ function heroCard(t, data) {
 <clipPath id="ed"><rect x="${ex}" y="${ey}" width="${ew}" height="${eh}" rx="12"/></clipPath>`;
   const css = `.ping{transform-box:fill-box;transform-origin:center;animation:ping 1.8s cubic-bezier(0,0,.2,1) infinite}
 @keyframes ping{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(3);opacity:0}}
-.type{animation-name:type;animation-fill-mode:backwards;transform:translateX(var(--w))}
-@keyframes type{from{transform:translateX(0)}to{transform:translateX(var(--w))}}
+${typeKf}
 .caret{animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .drift1{animation:drift 14s ease-in-out infinite alternate}.drift2{animation:drift 17s ease-in-out infinite alternate-reverse}
@@ -225,7 +239,7 @@ function statsCard(t, d) {
   d.weeks.forEach((w, i) => {
     const h = w.total ? Math.max(3, (w.total / max) * bh) : 2;
     const fill = w.total ? (w === peakW ? t.b : "url(#bar)") : t.border;
-    body += `<rect class="bar" style="animation-delay:${r1(0.2 + i * 0.012)}s" x="${r1(bx + i * step + 0.8)}" y="${r1(by + bh - h)}" width="${r1(step - 1.8)}" height="${r1(h)}" rx="1.6" fill="${fill}"/>`;
+    body += `<rect class="bar" style="animation-delay:${r1(0.2 + i * 0.012)}s,${r1(1 + i * 0.06)}s" x="${r1(bx + i * step + 0.8)}" y="${r1(by + bh - h)}" width="${r1(step - 1.8)}" height="${r1(h)}" rx="1.6" fill="${fill}"/>`;
   });
   body += `<line x1="${bx}" x2="${bx + bw}" y1="${by + bh + 0.5}" y2="${by + bh + 0.5}" stroke="${t.border}"/>`;
   let lastM = -1;
@@ -234,7 +248,8 @@ function statsCard(t, d) {
     if (m !== lastM && i < n - 2) { if (lastM !== -1 && m % 2 === 0) body += `<text class="m mut" x="${r1(bx + i * step)}" y="${by + bh + 20}" font-size="10">${MONTHS[m]}</text>`; lastM = m; }
   });
   const defs = `<linearGradient id="bar" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${t.a}" stop-opacity=".55"/><stop offset="1" stop-color="${t.a}"/></linearGradient>`;
-  const css = `.bar{transform-box:fill-box;transform-origin:50% 100%;animation:rise .6s cubic-bezier(.2,.8,.2,1) both}`;
+  const css = `.bar{transform-box:fill-box;transform-origin:50% 100%;animation:rise .6s cubic-bezier(.2,.8,.2,1) both,wave 4s ease-in-out infinite}
+@keyframes wave{0%,100%{opacity:1}50%{opacity:.4}}`;
   return frame({ w: W, h: H, t, title: "GitHub activity", desc: `${d.total} contributions in the last 12 months. Current streak ${d.currentStreak} days, longest ${d.longestStreak} days, ${d.commits} commits, ${d.prs} pull requests, ${d.allTime} all-time.`, body, css, defs });
 }
 
@@ -258,7 +273,7 @@ function skylineCard(t, d) {
     const a = pt(c.w, c.dd), b = pt(c.w + G, c.dd), cc = pt(c.w + G, c.dd + G), e = pt(c.w, c.dd + G);
     const up = (p) => [p[0], p[1] - h];
     const delay = r1(0.15 + c.w * 0.016 + c.dd * 0.01);
-    city += `<g class="${c.count ? "bld" : ""}"${c.count ? ` style="animation-delay:${delay}s"` : ""}><path d="M${P(e)}L${P(cc)}L${P(up(cc))}L${P(up(e))}Z" fill="${right}"/><path d="M${P(a)}L${P(e)}L${P(up(e))}L${P(up(a))}Z" fill="${left}"/><path d="M${P(up(a))}L${P(up(b))}L${P(up(cc))}L${P(up(e))}Z" fill="${top}"/></g>`;
+    city += `<g class="${c.count ? "bld" : ""}"${c.count ? ` style="animation-delay:${delay}s"` : ""}><path d="M${P(e)}L${P(cc)}L${P(up(cc))}L${P(up(e))}Z" fill="${right}"/><path d="M${P(a)}L${P(e)}L${P(up(e))}L${P(up(a))}Z" fill="${left}"/><path d="M${P(up(a))}L${P(up(b))}L${P(up(cc))}L${P(up(e))}Z" fill="${top}"/>${c.count ? `<path class="glint" style="animation-delay:${r1(1.5 + c.w * 0.07 + c.dd * 0.03)}s" d="M${P(up(a))}L${P(up(b))}L${P(up(cc))}L${P(up(e))}Z" fill="#ffffff"/>` : ""}</g>`;
     if (c.count === max && (!peak || c.date > peak.date)) peak = { ...c, h };
   }
   let body = `<rect width="${W}" height="${H}" fill="url(#sky)"/>`;
@@ -289,7 +304,10 @@ function skylineCard(t, d) {
   });
   const defs = `<linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t.panel}"/><stop offset=".6" stop-color="${t.panel}"/><stop offset="1" stop-color="${mix(t.panel, t.a, 0.07)}"/></linearGradient>`;
   const css = `.bld{transform-box:fill-box;transform-origin:50% 100%;animation:rise .8s cubic-bezier(.2,.9,.25,1.05) both}
-.pin{animation:fade .5s ease both;animation-delay:1.6s}`;
+.pin{animation:fade .5s ease 1.6s both,bob 3s ease-in-out 2.2s infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.glint{opacity:0;animation:glint 7s ease-in-out infinite}
+@keyframes glint{0%,100%{opacity:0}6%{opacity:.75}14%{opacity:0}}`;
   return frame({ w: W, h: H, t, title: "Commit skyline", desc: `${d.total} contributions in the last year as an isometric skyline. Busiest month ${d.busiestMonth.label}, favourite day ${d.favDay.label}, ${d.activeDays} active days.`, body, css, defs });
 }
 
@@ -297,7 +315,7 @@ function languagesCard(t, d) {
   const W = 412, H = 366, langs = d.languages;
   let body = `<text class="lbl" x="26" y="40">LANGUAGES</text><text class="m mut" x="${W - 26}" y="40" text-anchor="end" font-size="10.5">by code size</text>`;
   const cx = 104, cy = 196, R = 66;
-  body += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${t.panel2}" stroke-width="20"/>`;
+  body += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${t.panel2}" stroke-width="20"/><g class="orbit"><circle cx="${cx}" cy="${cy}" r="${R + 17}" fill="none" stroke="${t.border}" stroke-dasharray="2 5"/><circle cx="${cx}" cy="${cy - R - 17}" r="3.5" fill="${t.b}"/></g>`;
   let acc = 0;
   langs.forEach((l, i) => {
     const gap = langs.length > 1 ? 0.6 : 0, len = Math.max(0.1, l.pct - gap);
@@ -313,7 +331,8 @@ function languagesCard(t, d) {
 <rect x="${lx}" y="${y + 9}" width="${lw}" height="4" rx="2" fill="${t.panel2}"/><rect class="grow" style="animation-delay:${0.4 + i * 0.07}s" x="${lx}" y="${y + 9}" width="${r1(Math.max(3, (l.pct / topPct) * lw))}" height="4" rx="2" fill="${l.color}"/></g>`;
   });
   body += `<text class="mut" x="26" y="${H - 24}" font-size="11">Across ${d.repoCount} repositories · updated ${d.updated}</text>`;
-  const css = `.seg{animation:draw 1s cubic-bezier(.3,.7,.2,1) both}@keyframes draw{from{stroke-dasharray:0 100}}
+  const css = `.orbit{transform-box:view-box;transform-origin:${cx}px ${cy}px;animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.seg{animation:draw 1s cubic-bezier(.3,.7,.2,1) both}@keyframes draw{from{stroke-dasharray:0 100}}
 .grow{transform-box:fill-box;transform-origin:0 50%;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}@keyframes grow{from{transform:scaleX(0)}}`;
   return frame({ w: W, h: H, t, title: "Most used languages", desc: langs.map((l) => `${l.name} ${l.pct.toFixed(1)}%`).join(", "), body, css });
 }
@@ -321,15 +340,24 @@ function languagesCard(t, d) {
 function stackCard(t) {
   const W = 412, H = 366, items = CONFIG.stack.map(stackEntry), cols = 4, tw = 85, th = 66, gap = 8;
   let body = `<text class="lbl" x="26" y="40">TECH STACK</text><text class="m mut" x="${W - 26}" y="40" text-anchor="end" font-size="10.5">${items.length} tools</text>`;
-  items.slice(0, 16).forEach(({ slug, label }, i) => {
-    const x = 26 + (i % cols) * (tw + gap), y = 60 + Math.floor(i / cols) * (th + gap);
+  const shown = items.slice(0, 16), lastRow = Math.floor((shown.length - 1) / cols), inLast = shown.length - lastRow * cols;
+  shown.forEach(({ slug, label }, i) => {
+    const row = Math.floor(i / cols), off = row === lastRow ? ((cols - inLast) * (tw + gap)) / 2 : 0;
+    const x = 26 + off + (i % cols) * (tw + gap), y = 60 + row * (th + gap);
     const fs = textWidth(label, 11) > tw - 10 ? 9.5 : 11;
-    body += `<g class="tile" style="animation-delay:${r1(0.1 + i * 0.045)}s"><rect x="${x}" y="${y}" width="${tw}" height="${th}" rx="11" fill="${t.panel2}" stroke="${t.border}"/>${icon(slug, x + tw / 2 - 11, y + 11, 22, t)}<text x="${x + tw / 2}" y="${y + 53}" text-anchor="middle" font-size="${fs}" class="mut" font-weight="500">${esc(label)}</text></g>`;
+    body += `<g class="tile" style="animation-delay:${r1(0.1 + i * 0.045)}s"><g class="float" style="animation-delay:${r1(i * 0.22)}s"><rect x="${x}" y="${y}" width="${tw}" height="${th}" rx="11" fill="${t.panel2}" stroke="${t.border}"/>${icon(slug, x + tw / 2 - 11, y + 11, 22, t)}<text x="${x + tw / 2}" y="${y + 53}" text-anchor="middle" font-size="${fs}" class="mut" font-weight="500">${esc(label)}</text></g></g>`;
   });
-  const css = `.tile{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.2,.9,.3,1.2) both}`;
+  const css = `.tile{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.2,.9,.3,1.2) both}
+.float{animation:float 4.5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-3px)}}`;
   return frame({ w: W, h: H, t, title: "Tech stack", desc: items.map((i) => i.label).join(", "), body, css });
 }
 
+const shine = (W, H, delay) => ({
+  body: `<rect class="shine" style="animation-delay:${delay}s" x="${-W * 0.5}" y="0" width="${W * 0.35}" height="${H}" fill="url(#shine)" transform="skewX(-20)"/>`,
+  defs: `<linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`,
+  css: `.shine{animation:shine 8s ease-in-out infinite}@keyframes shine{0%,72%{transform:skewX(-20deg) translateX(0)}100%{transform:skewX(-20deg) translateX(${Math.round(W * 1.9)}px)}}`,
+});
+let SHINE_I = 0;
 function projectCard(t, p, repo) {
   const W = 412, H = 184;
   const initials = p.title.split(/\s+/).map((s) => s[0]).join("").slice(0, 2).toUpperCase();
@@ -353,7 +381,8 @@ function projectCard(t, p, repo) {
     if (repo.lang) body += `<g transform="translate(${r1(rx - starW - 12 - langW)} ${H - 26})">${parts[0]}</g>`;
   }
   const css = `.ping{transform-box:fill-box;transform-origin:center;animation:ping 1.8s cubic-bezier(0,0,.2,1) infinite}@keyframes ping{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(2.8);opacity:0}}`;
-  return frame({ w: W, h: H, t, title: p.title, desc: p.blurb, body, css });
+  const sh = shine(W, H, (SHINE_I++ % 4) * 1.1);
+  return frame({ w: W, h: H, t, title: p.title, desc: p.blurb, body: body + sh.body, css: css + sh.css, defs: sh.defs });
 }
 
 const SOCIAL_GLYPHS = {
@@ -367,7 +396,8 @@ function socialCard(t, s) {
   const body = `<rect width="${W}" height="${H}" fill="url(#sg)"/><g transform="translate(16 12) scale(.92)">${(SOCIAL_GLYPHS[s.kind] || SOCIAL_GLYPHS.web)(t.a)}</g>
 <text x="48" y="28" font-size="13.5" font-weight="600">${esc(s.label)}</text><path d="M${W - 30} ${H / 2 + 4}l7-7M${W - 29} ${H / 2 - 3}h6v6" fill="none" stroke="${t.muted}" stroke-width="1.6" stroke-linecap="round"/>`;
   const defs = `<linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${mix(t.panel, t.a, 0.08)}"/><stop offset="1" stop-color="${t.panel}"/></linearGradient>`;
-  return frame({ w: W, h: H, t, title: s.label, desc: `${s.label}: ${s.url.replace(/^mailto:/, "")}`, body, defs });
+  const sh = shine(W, H, 4.5 + (SHINE_I++ % 4) * 0.4);
+  return frame({ w: W, h: H, t, title: s.label, desc: `${s.label}: ${s.url.replace(/^mailto:/, "")}`, body: body + sh.body, defs: defs + sh.defs, css: sh.css });
 }
 
 /* ───────────────────────── data ───────────────────────── */
@@ -474,6 +504,7 @@ const login = process.env.PROFILE_LOGIN || CONFIG.login;
 const raw = DEMO ? demoData() : await fetchData(login);
 const data = derive(raw);
 const theme = THEMES[CONFIG.theme] || THEMES.ember;
+if (theme.editor) EDITOR = theme.editor;
 mkdirSync(OUT, { recursive: true });
 let n = 0;
 const save = (name, svg) => { writeFileSync(join(OUT, name), svg); n++; };

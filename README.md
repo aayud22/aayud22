@@ -25,7 +25,7 @@ I've been shipping production frontends at **CodeAlchemy** since 2022: dashboard
 </picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="cards/languages-dark.svg"><img alt="Most used languages" src="cards/languages-light.svg" width="49%"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="cards/stack-dark.svg"><img alt="Tech stack: React, Next.js, TypeScript, JavaScript, Tailwind CSS, Redux, TanStack Query, Framer Motion, Node.js, Express, Python, FastAPI, Supabase, MongoDB, Firebase, LangChain" src="cards/stack-light.svg" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="cards/stack-dark.svg"><img alt="Tech stack: React, Next.js, TypeScript, JavaScript, Tailwind CSS, Redux, TanStack Query, Framer Motion, Node.js, Express, FastAPI, Supabase, MongoDB, Firebase" src="cards/stack-light.svg" width="49%"></picture>
 
 ### Featured work
 
