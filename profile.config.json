@@ -1,74 +1,161 @@
 {
   "login": "aayud22",
   "theme": "tokyonight",
-
   "hero": {
     "name": "Ayushi Diyora",
-    "role": "Frontend Developer · React & Next.js",
-    "tagline": "I build fast, scalable, user-focused web apps, and lately AI-powered tools on top of them.",
+    "role": "Senior Full Stack Developer · MERN",
+    "tagline": "I build fast, scalable, user-friendly web apps: job platforms, admin dashboards and SaaS products.",
     "status": "Open to remote & freelance · Surat, IN",
-    "chips": ["react", "nextdotjs", "typescript", "tailwindcss"],
+    "chips": [
+      "react",
+      "nextdotjs",
+      "nodedotjs",
+      "mongodb",
+      "typescript"
+    ],
     "code": {
       "file": "ayushi.ts",
       "lines": [
         "const ayushi = {",
-        "  role: \"Frontend Developer\",",
-        "  stack: [\"React\", \"Next.js\", \"TS\"],",
-        "  building: \"AI tools, dashboards\",",
-        "  focus: \"fast, accessible UI\",",
+        "  role: \"Senior Full Stack Dev\",",
+        "  stack: [\"MERN\", \"Next.js\", \"TS\"],",
+        "  building: \"SaaS, dashboards\",",
+        "  focus: \"clean code, secure APIs\",",
         "  openTo: [\"remote\", \"freelance\"],",
         "};",
         "export default ayushi;"
       ]
     }
   },
-
   "stack": [
-    "react", "nextdotjs", "typescript", "javascript",
-    "tailwindcss", "redux", "reactquery", "framer:Framer Motion",
-    "nodedotjs", "express", "fastapi",
-    "supabase", "mongodb", "firebase"
+    "react",
+    "nextdotjs",
+    "typescript",
+    "javascript",
+    "tailwindcss",
+    "redux",
+    "mui",
+    "reactquery",
+    "framer:Framer Motion",
+    "nodedotjs",
+    "express",
+    "fastapi",
+    "supabase",
+    "mongodb",
+    "firebase",
+    "git"
   ],
-
   "languages": {
     "max": 6,
-    "exclude": ["Jupyter Notebook", "Dockerfile", "Shell"]
+    "exclude": [
+      "Jupyter Notebook",
+      "Dockerfile",
+      "Shell"
+    ]
   },
-
   "projects": [
     {
       "repo": "scrape-smart-ai-chatbot-frontend",
       "title": "ScrapeSmart AI",
       "blurb": "Ask any website a question in plain language. Gemini-powered answers in 1.8–3.2 s across 150+ tested sites, with no brittle selectors.",
-      "tags": ["Next.js", "FastAPI", "LangChain"],
+      "tags": [
+        "Next.js",
+        "FastAPI",
+        "LangChain"
+      ],
       "live": "https://scrape-smart-ai.vercel.app/"
     },
     {
       "repo": "mehfil-cafe-pos-AD",
       "title": "Mehfil Café POS",
       "blurb": "Full-stack café POS with five roles. Waiter orders hit the kitchen display instantly over Supabase Realtime, and RLS locks down the finance data.",
-      "tags": ["Next.js", "Supabase", "RBAC"],
+      "tags": [
+        "Next.js",
+        "Supabase",
+        "RBAC"
+      ],
       "live": "https://mehfil-cafe-pos.vercel.app"
     },
     {
       "repo": "lumina-metrics-AD",
       "title": "Lumina Metrics",
       "blurb": "A SaaS analytics dashboard that pulls scattered KPIs and activity insights into one responsive view.",
-      "tags": ["Next.js", "TypeScript", "Recharts"],
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Recharts"
+      ],
       "live": "https://lumina-metrics-ad.vercel.app/"
     },
     {
       "repo": "handy-gesture-py",
       "title": "Handy Gesture",
       "blurb": "Control your computer with hand gestures, using real-time hand tracking with OpenCV and MediaPipe.",
-      "tags": ["Python", "OpenCV", "MediaPipe"]
+      "tags": [
+        "Python",
+        "OpenCV",
+        "MediaPipe"
+      ]
     }
   ],
-
   "socials": [
-    { "kind": "web", "label": "Portfolio", "url": "https://ayushi-dev.vercel.app/" },
-    { "kind": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/ayushie-diyora" },
-    { "kind": "mail", "label": "Email me", "url": "mailto:aayushid81@gmail.com" },
-    { "kind": "calendar", "label": "Book a call", "url": "https://calendly.com/aayushid81/30min" }
+    {
+      "kind": "web",
+      "label": "Portfolio",
+      "url": "https://ayushi-dev.vercel.app/"
+    },
+    {
+      "kind": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/ayushie-diyora"
+    },
+    {
+      "kind": "mail",
+      "label": "Email me",
+      "url": "mailto:aayushid81@gmail.com"
+    },
+    {
+      "kind": "calendar",
+      "label": "Book a call",
+      "url": "https://calendly.com/aayushid81/30min"
+    }
+  ],
+  "work": [
+    {
+      "title": "Growo",
+      "subtitle": "Coaching & mentorship SaaS · B2B/B2C",
+      "badge": "Senior Developer",
+      "wide": true,
+      "blurb": "Frontend architecture on Next.js 14 (App Router) and TypeScript, with real-time Daily.co video sessions, a timezone-aware booking engine for international clients, Stripe billing with tiered packages, and a Recharts admin dashboard.",
+      "tags": [
+        "Next.js 14",
+        "TypeScript",
+        "TanStack Query",
+        "Supabase",
+        "Stripe",
+        "Daily.co"
+      ]
+    },
+    {
+      "title": "CertifyRecruit",
+      "subtitle": "LinkedIn-style hiring platform",
+      "badge": "Client project",
+      "blurb": "Job postings, hiring flows and certification management, with secure payments through the PhonePe API.",
+      "tags": [
+        "React",
+        "MongoDB",
+        "PhonePe"
+      ]
+    },
+    {
+      "title": "BPA",
+      "subtitle": "Book & Periodical Agency · admin",
+      "badge": "Client project",
+      "blurb": "An admin dashboard for e-commerce operations: order tracking, customer support and service returns.",
+      "tags": [
+        "React",
+        "Material UI"
+      ]
+    }
   ]
 }

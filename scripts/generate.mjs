@@ -360,11 +360,12 @@ const shine = (W, H, delay) => ({
 });
 let SHINE_I = 0;
 function projectCard(t, p, repo) {
-  const W = 412, H = 184;
+  const W = p.wide ? 840 : 412, H = 184;
   const initials = p.title.split(/\s+/).map((s) => s[0]).join("").slice(0, 2).toUpperCase();
   let body = `<rect x="22" y="22" width="38" height="38" rx="10" fill="url(#ga)"/><text x="41" y="47" text-anchor="middle" font-size="14" font-weight="800" fill="${t.panel}">${esc(initials)}</text>`;
-  body += `<text x="72" y="38" font-size="16" font-weight="700">${esc(p.title)}</text><text class="m mut" x="72" y="56" font-size="10.5">${esc(CONFIG.login)}/${esc(p.repo)}</text>`;
+  body += `<text x="72" y="38" font-size="16" font-weight="700">${esc(p.title)}</text><text class="m mut" x="72" y="56" font-size="10.5">${esc(p.subtitle || `${CONFIG.login}/${p.repo}`)}</text>`;
   if (p.live) body += `<g><rect x="${W - 76}" y="25" width="54" height="22" rx="11" fill="${mix(t.panel, t.ok, 0.12)}" stroke="${mix(t.panel, t.ok, 0.4)}"/><circle cx="${W - 64}" cy="36" r="3.2" fill="${t.ok}"/><circle class="ping" cx="${W - 64}" cy="36" r="3.2" fill="none" stroke="${t.ok}" stroke-width="1.6"/><text x="${W - 56}" y="40" font-size="11" font-weight="600" fill="${t.ok}">Live</text></g>`;
+  else if (p.badge) { const bw = textWidth(p.badge, 11) + 22; body += `<rect x="${r1(W - 22 - bw)}" y="25" width="${r1(bw)}" height="22" rx="11" fill="${mix(t.panel, t.b, 0.14)}" stroke="${mix(t.panel, t.b, 0.45)}"/><text x="${r1(W - 22 - bw / 2)}" y="40" text-anchor="middle" font-size="11" font-weight="600" fill="${t.b}">${esc(p.badge)}</text>`; }
   wrap(p.blurb, 12.5, W - 46, 3).forEach((ln, i) => (body += `<text class="mut" x="23" y="${88 + i * 19}" font-size="12.5">${esc(ln)}</text>`));
   let x = 22;
   (p.tags || []).forEach((tag) => {
@@ -520,6 +521,7 @@ for (const mode of ["dark", "light"]) {
     const r = data.repos.find((x) => x.name.toLowerCase() === p.repo.toLowerCase());
     save(`project-${i + 1}-${mode}.svg`, projectCard(t, p, r && { stars: r.stars, lang: r.lang }));
   });
+  (CONFIG.work || []).forEach((p, i) => save(`work-${i + 1}-${mode}.svg`, projectCard(t, p, null)));
   CONFIG.socials.forEach((s) => save(`social-${s.kind}-${mode}.svg`, socialCard(t, s)));
 }
 // Cache-bust: stamp README image links with a hash of the cards, so GitHub shows new versions right away.

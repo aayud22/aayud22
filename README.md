@@ -12,7 +12,7 @@
   <a href="https://calendly.com/aayushid81/30min"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/social-calendar-dark.svg?v=5eaf7d95"><img alt="Book a call" src="cards/social-calendar-light.svg?v=5eaf7d95" height="46"></picture></a>
 </p>
 
-I've been shipping production frontends at **CodeAlchemy** since 2022: dashboards and web apps in React, Next.js, TypeScript and Tailwind. I cut render and load times by **40%** there, mentor junior devs, and lately build **AI-powered tools** with Gemini, LangChain and FastAPI.
+Senior Full Stack Developer (MERN) with 4+ years of experience. Since April 2022 I've been a **Senior Front-End Developer at CodeAlchemy**, leading frontend work across client projects in React, Next.js and Tailwind CSS. There I've **improved application performance by 40%**, **mentored junior developers** and set the team's frontend coding standards. I also build backends with Node.js, Express and MongoDB, and SaaS products with Supabase and Stripe.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="cards/stats-dark.svg?v=5eaf7d95">
@@ -25,9 +25,15 @@ I've been shipping production frontends at **CodeAlchemy** since 2022: dashboard
 </picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="cards/languages-dark.svg?v=5eaf7d95"><img alt="Most used languages" src="cards/languages-light.svg?v=5eaf7d95" width="49%"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="cards/stack-dark.svg?v=5eaf7d95"><img alt="Tech stack: React, Next.js, TypeScript, JavaScript, Tailwind CSS, Redux, TanStack Query, Framer Motion, Node.js, Express, FastAPI, Supabase, MongoDB, Firebase" src="cards/stack-light.svg?v=5eaf7d95" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="cards/stack-dark.svg?v=5eaf7d95"><img alt="Tech stack: React, Next.js, TypeScript, JavaScript, Tailwind CSS, Redux, MUI, TanStack Query, Framer Motion, Node.js, Express, FastAPI, Supabase, MongoDB, Firebase, Git" src="cards/stack-light.svg?v=5eaf7d95" width="49%"></picture>
 
-### Featured work
+### Professional work
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="cards/work-1-dark.svg"><img alt="Growo: coaching and mentorship SaaS. Next.js 14, TypeScript, Daily.co video, Stripe billing, timezone-aware booking." src="cards/work-1-light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="cards/work-2-dark.svg"><img alt="CertifyRecruit: LinkedIn-style hiring platform with PhonePe payments" src="cards/work-2-light.svg" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="cards/work-3-dark.svg"><img alt="BPA: e-commerce admin dashboard" src="cards/work-3-light.svg" width="49%"></picture>
+
+### Personal projects
 
 <a href="https://github.com/aayud22/scrape-smart-ai-chatbot-frontend"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/project-1-dark.svg?v=5eaf7d95"><img alt="ScrapeSmart AI" src="cards/project-1-light.svg?v=5eaf7d95" width="49%"></picture></a>
 <a href="https://github.com/aayud22/mehfil-cafe-pos-AD"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/project-2-dark.svg?v=5eaf7d95"><img alt="Mehfil Café POS" src="cards/project-2-light.svg?v=5eaf7d95" width="49%"></picture></a>
