@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="236" viewBox="0 0 840 236" role="img" aria-labelledby="t d">
-<title id="t">GitHub activity</title><desc id="d">470 contributions in the last 12 months. Current streak 1 days, longest 9 days, 435 commits, 27 pull requests, 636 all-time.</desc>
+<title id="t">GitHub activity</title><desc id="d">470 contributions in the last 12 months. Current streak 0 days, longest 9 days, 435 commits, 27 pull requests, 636 all-time.</desc>
 <defs>
 <linearGradient id="ga" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7aa2f7"/><stop offset="1" stop-color="#bb9af7"/></linearGradient>
 <clipPath id="card"><rect width="840" height="236" rx="16"/></clipPath>
@@ -22,7 +22,7 @@ text{font-family:'Inter','Segoe UI Variable','Segoe UI',-apple-system,BlinkMacSy
 <rect width="840" height="236" fill="#1a1b26"/>
 <text class="lbl" x="30" y="40">ACTIVITY · LAST 12 MONTHS</text><text class="fade" x="28" y="92" font-size="44" font-weight="800" letter-spacing="-1.5" fill="url(#ga)">470</text><text class="fade mut" x="120.3" y="91" font-size="13">contributions</text><g class="fade" style="animation-delay:0.1s"><rect x="28" y="114" width="118" height="48" rx="10" fill="#212433" stroke="#2f3449"/>
 <text x="39" y="131" class="m mut" font-size="8.6" letter-spacing=".08em" font-weight="600">CURRENT STREAK</text>
-<text x="39" y="152" font-size="17" font-weight="700">1<tspan class="mut" font-size="10.5" font-weight="400" dx="5">day</tspan></text></g><g class="fade" style="animation-delay:0.16s"><rect x="154" y="114" width="118" height="48" rx="10" fill="#212433" stroke="#2f3449"/>
+<text x="39" y="152" font-size="17" font-weight="700">0<tspan class="mut" font-size="10.5" font-weight="400" dx="5">days</tspan></text></g><g class="fade" style="animation-delay:0.16s"><rect x="154" y="114" width="118" height="48" rx="10" fill="#212433" stroke="#2f3449"/>
 <text x="165" y="131" class="m mut" font-size="8.6" letter-spacing=".08em" font-weight="600">LONGEST STREAK</text>
 <text x="165" y="152" font-size="17" font-weight="700">9<tspan class="mut" font-size="10.5" font-weight="400" dx="5">days</tspan></text></g><g class="fade" style="animation-delay:0.22s"><rect x="280" y="114" width="118" height="48" rx="10" fill="#212433" stroke="#2f3449"/>
 <text x="291" y="131" class="m mut" font-size="8.6" letter-spacing=".08em" font-weight="600">COMMITS</text>
